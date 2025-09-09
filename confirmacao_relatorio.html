@@ -384,11 +384,11 @@
     </div>
 
     <script>
-        // URLs dos webhooks por filial (internas ao código)
+        // URLs dos webhooks por filial (substituídas por variáveis de ambiente do GitHub)
         const webhookUrls = {
-            '1': 'WEBHOOK_FILIAL_1',
-            '2': 'WEBHOOK_FILIAL_2',
-            '22':'WEBHOOK_FILIAL_22'
+            '1': '${WEBHOOK_FILIAL_1}',
+            '2': '${WEBHOOK_FILIAL_2}',
+            '22': '${WEBHOOK_FILIAL_22}'
         };
 
         // Elementos do DOM
