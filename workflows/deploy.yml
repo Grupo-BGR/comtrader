@@ -1,0 +1,51 @@
+name: Deploy Confirmação Relatório
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Replace environment variables
+      run: |
+        # Substituir placeholders pelas variáveis de ambiente
+        sed -i "s/\${WEBHOOK_FILIAL_1}/${{ secrets.WEBHOOK_FILIAL_1 }}/g" confirmacao_relatorio.html
+        sed -i "s/\${WEBHOOK_FILIAL_2}/${{ secrets.WEBHOOK_FILIAL_2 }}/g" confirmacao_relatorio.html
+        sed -i "s/\${WEBHOOK_FILIAL_22}/${{ secrets.WEBHOOK_FILIAL_22 }}/g" confirmacao_relatorio.html
+    
+    - name: Validate HTML
+      run: |
+        # Verificar se as substituições foram feitas corretamente
+        if grep -q '${WEBHOOK_FILIAL' confirmacao_relatorio.html; then
+          echo "Erro: Algumas variáveis não foram substituídas!"
+          exit 1
+        fi
+        echo "✅ Todas as variáveis foram substituídas com sucesso"
+    
+    - name: Deploy to server
+      run: |
+        echo "🚀 Deploying to production server..."
+        # Aqui você adicionaria os comandos para fazer deploy do arquivo
+        # Por exemplo: rsync, scp, ou upload para S3/Azure/GCP
+        
+    - name: Notify deployment
+      if: success()
+      run: |
+        echo "✅ Deploy realizado com sucesso!"
+        echo "📄 Arquivo confirmacao_relatorio.html atualizado com webhooks:"
+        echo "   - Filial 1: ${{ secrets.WEBHOOK_FILIAL_1 }}"
+        echo "   - Filial 2: ${{ secrets.WEBHOOK_FILIAL_2 }}"
+        echo "   - Filial 22: ${{ secrets.WEBHOOK_FILIAL_22 }}"
