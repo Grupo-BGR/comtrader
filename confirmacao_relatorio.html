@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação de Relatório - Sistema de Comissões</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 30px; 
+            background-color: #f8f9fa; 
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background:#3b669a;
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        /* =================================
+           CONFIGURAÇÃO DO LOGO DA EMPRESA
+           ================================= */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            /* ALTERE PARA 'block' PARA EXIBIR O LOGO */
+            display: block; /* Mudado de 'none' para 'block' para mostrar o logo */
+        }
+        .logo-container.show {
+            display: block;
+        }
+        .logo-container img {
+            max-height: 80px;
+            max-width: 200px;
+            object-fit: contain;
+            /* Adiciona borda sutil quando não há logo */
+            border: 2px dashed #ddd;
+            padding: 10px;
+        }
+        /* Estilo para quando o logo está carregado */
+        .logo-container img.loaded {
+            border: none;
+            padding: 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+        }
+        .content {
+            padding: 40px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .info-box {
+            background-color: #e8f4fd;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .info-box p {
+            margin: 0;
+            color: #0c5460;
+            font-weight: 500;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.3);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: 2px solid transparent;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #218838, #1ea085);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(40, 167, 69, 0.4);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-submit:disabled {
+             background: #6c757d;
+             cursor: not-allowed;
+             transform: none;
+             box-shadow: none;
+         }
+
+         .form-actions {
+             text-align: center;
+             margin-top: 40px;
+             padding: 20px 0;
+             border-top: 2px solid #e9ecef;
+             background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+             border-radius: 0 0 15px 15px;
+         }
+        .required {
+            color: #e74c3c;
+        }
+        .help-text {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .filial-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .filial-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .filial-btn:hover {
+            border-color: #007bff;
+            background-color: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,123,255,0.2);
+        }
+
+        .filial-btn.selected {
+            border-color: #007bff;
+            background-color: #e3f2fd;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .filial-code {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 1.1em;
+            margin-bottom: 4px;
+        }
+
+        .filial-name {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .filial-btn.selected .filial-code {
+            color: #0056b3;
+        }
+
+        .filial-btn.selected .filial-name {
+            color: #495057;
+        }
+
+
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 20px;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- =================================
+                 ÁREA DO LOGO DA EMPRESA
+                 =================================
+                 INSTRUÇÕES PARA ADICIONAR O LOGO:
+                 1. Substitua o valor do atributo 'src' abaixo pelo código base64 da sua imagem
+                 2. Formato: data:image/png;base64,SEU_CODIGO_BASE64_AQUI
+                 3. Exemplo: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...
+                 4. Formatos suportados: PNG, JPG, JPEG, GIF, SVG
+                 ================================= -->
+            <div class="logo-container" id="logoContainer">
+                <!-- COLE SEU CÓDIGO BASE64 NO ATRIBUTO 'src' ABAIXO -->
+                <img id="logoImage" 
+                     src="data:image/png;base64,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" 
+                     alt="Logo da Empresa"
+                     onload="this.classList.add('loaded')">
+                <!-- 
+                EXEMPLO DE COMO USAR:
+                Para adicionar seu logo, substitua o valor do 'src' acima por:
+                src="data:image/png;base64,SEU_CODIGO_BASE64_COMPLETO_AQUI"
+                
+                DICA: Para converter sua imagem em base64, você pode usar:
+                - Sites online como base64-image.de
+                - Ferramentas de linha de comando
+                - Ou qualquer conversor base64 online
+                -->
+            </div>
+            <h1>📋 Confirmação de Relatório</h1>
+            <p>Sistema de Validação de Relatórios de Comissão</p>
+        </div>
+        
+        <div class="content">
+            <form id="confirmationForm">
+                <div class="info-box">
+                    <p>📊 <strong>Instruções:</strong> Revise cuidadosamente o relatório de comissão e confirme se todas as informações estão corretas antes de aprovar.</p>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label>🏢 Filiais Processadas</label>
+                    <div class="filial-buttons">
+                        <button type="button" class="filial-btn" data-filial="1">
+                            <span class="filial-code">Filial 1</span>
+                            <span class="filial-name">STILE - MTZ [0001-25]</span>
+                        </button>
+                        <button type="button" class="filial-btn" data-filial="2">
+                            <span class="filial-code">Filial 2</span>
+                            <span class="filial-name">STILE - ITAJAI (SC) [0002-06]</span>
+                        </button>
+                        <button type="button" class="filial-btn" data-filial="22">
+                            <span class="filial-code">Filial 22</span>
+                            <span class="filial-name">STILE - RO [0007-10]</span>
+                        </button>
+                    </div>
+                    <input type="hidden" id="filiais" name="filiais">
+                    <small class="help-text">Clique nos botões para selecionar as filiais</small>
+                </div>
+
+
+
+
+
+                <div class="status-message" id="statusMessage"></div>
+
+                <div class="form-actions">
+                    <button type="button" id="btnAprovar" class="btn-submit">✅ Aprovar Relatório</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Sistema Automatizado de Relatórios de Comissão</strong></p>
+            <p>Confirmação de conferência e validação de relatórios</p>
+        </div>
+    </div>
+
+    <script>
+        // URLs dos webhooks por filial (internas ao código)
+        const webhookUrls = {
+            '1': 'https://n8n.grupobgr.com.br/webhook/0a0679c2-edfa-4ff8-9fe6-1695c069c0b9',
+            '2': 'https://n8n.grupobgr.com.br/webhook/2465d0c1-a27a-4d02-871e-38c028a997e4',
+            '22':'https://n8n.grupobgr.com.br/webhook/2137859a-c5e3-4d84-a50a-ca8409591fa6'
+        };
+
+        // Elementos do DOM
+        const form = document.getElementById('confirmationForm');
+        const statusMessage = document.getElementById('statusMessage');
+
+        // Função para mostrar mensagem de status
+        function showStatusMessage(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message status-${type}`;
+            statusMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Função para validar formulário
+        function validateForm() {
+            const filiais = document.getElementById('filiais').value;
+
+            if (!filiais) {
+                showStatusMessage('❌ Por favor, selecione pelo menos uma filial.', 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+
+
+        // Função para enviar dados para os webhooks das filiais selecionadas
+         async function sendToWebhook() {
+             if (!validateForm()) return;
+
+             const filiaisSelecionadas = document.getElementById('filiais').value.split(',').map(f => f.trim());
+             const formData = {
+                 filiais: filiaisSelecionadas,
+                 timestamp: new Date().toISOString(),
+                 timestampBR: new Date().toLocaleDateString('pt-BR', {
+                     year: 'numeric',
+                     month: 'long',
+                     day: 'numeric',
+                     hour: '2-digit',
+                     minute: '2-digit',
+                     second: '2-digit'
+                 })
+             };
+
+             try {
+                 showStatusMessage('📤 Enviando confirmação para as filiais selecionadas...', 'info');
+                 
+                 const promises = filiaisSelecionadas.map(async (filial) => {
+                     const webhookUrl = webhookUrls[filial];
+                     if (!webhookUrl) {
+                         throw new Error(`Webhook não configurado para a filial ${filial}`);
+                     }
+
+                     const response = await fetch(webhookUrl, {
+                         method: 'GET'
+                     });
+
+                     if (!response.ok) {
+                         throw new Error(`Erro na filial ${filial}: ${response.status}`);
+                     }
+
+                     return { filial, success: true };
+                 });
+
+                 const results = await Promise.all(promises);
+                 const sucessos = results.filter(r => r.success);
+                 const filiaisProcessadas = sucessos.map(r => `Filial ${r.filial}`).join(', ');
+                 
+                 if (sucessos.length === 1) {
+                     showStatusMessage(`✅ Confirmação enviada com sucesso para a ${filiaisProcessadas}!`, 'success');
+                 } else {
+                     showStatusMessage(`✅ Confirmação enviada com sucesso para: ${filiaisProcessadas}!`, 'success');
+                 }
+                 
+                 // Limpar formulário após sucesso
+                 setTimeout(() => {
+                     form.reset();
+                     updateFiliaisInput();
+                 }, 2000);
+             } catch (error) {
+                 console.error('Erro ao enviar webhook:', error);
+                 showStatusMessage(`❌ ${error.message}`, 'error');
+             }
+         }
+
+        // Event listener para o botão aprovar
+         document.getElementById('btnAprovar').addEventListener('click', function() {
+             sendToWebhook();
+         });
+
+        // Gerenciar seleção de filiais
+        document.querySelectorAll('.filial-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                updateFiliaisInput();
+            });
+        });
+
+        function updateFiliaisInput() {
+            const selectedFiliais = [];
+            const selectedNames = [];
+            
+            document.querySelectorAll('.filial-btn.selected').forEach(btn => {
+                const filialCode = btn.dataset.filial;
+                const filialName = btn.querySelector('.filial-code').textContent;
+                selectedFiliais.push(filialCode);
+                selectedNames.push(filialName);
+            });
+            
+            document.getElementById('filiais').value = selectedFiliais.join(',');
+            
+            // Validação
+            const filiaisInput = document.getElementById('filiais');
+            if (selectedFiliais.length === 0) {
+                filiaisInput.setCustomValidity('Selecione pelo menos uma filial');
+            } else {
+                filiaisInput.setCustomValidity('');
+            }
+        }
+
+
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar estado dos campos
+            updateFiliaisInput();
+        });
+    </script>
+</body>
+</html>
