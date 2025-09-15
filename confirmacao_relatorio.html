@@ -348,9 +348,13 @@
                 <div class="form-group">
                     <label>🏢 Filiais Processadas</label>
                     <div class="filial-buttons">
-                        <button type="button" class="filial-btn" data-filial="1">
-                            <span class="filial-code">Filial 1</span>
-                            <span class="filial-name">STILE - MTZ [0001-25]</span>
+                        <button type="button" class="filial-btn" data-filial="1-fundap">
+                            <span class="filial-code">Filial 1 - FUNDAP</span>
+                            <span class="filial-name">STILE - MTZ [0001-25] - Benefício FUNDAP</span>
+                        </button>
+                        <button type="button" class="filial-btn" data-filial="1-invest">
+                            <span class="filial-code">Filial 1 - INVEST</span>
+                            <span class="filial-name">STILE - MTZ [0001-25] - Benefício INVEST</span>
                         </button>
                         <button type="button" class="filial-btn" data-filial="2">
                             <span class="filial-code">Filial 2</span>
@@ -386,9 +390,10 @@
     <script>
         // URLs dos webhooks por filial (substituídas por variáveis de ambiente do GitHub)
         const webhookUrls = {
-            '1': 'https://n8n.grupobgr.com.br/webhook/0a0679c2-edfa-4ff8-9fe6-1695c069c0b9',
+            '1-fundap': 'https://n8n.grupobgr.com.br/webhook/0a0679c2-edfa-4ff8-9fe6-1695c069c0b9',
+            '1-invest': 'https://n8n.grupobgr.com.br/webhook/2137859a-c5e3-4d84-a50a-ca8409591fa6',
             '2': 'https://n8n.grupobgr.com.br/webhook/2465d0c1-a27a-4d02-871e-38c028a997e4',
-            '22': 'https://n8n.grupobgr.com.br/webhook/2137859a-c5e3-4d84-a50a-ca8409591fa6'
+            '22': 'https://n8n.grupobgr.com.br/webhook/f18a3011-0761-40ac-9b08-0571ca6f14b0'
         };
 
         // Elementos do DOM
